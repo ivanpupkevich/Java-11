@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+
+    <display-name>Железнодорожное управление</display-name>
+
+    <!-- Фильтр авторизации -->
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Аутентификация -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>servlet.auth.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>servlet.auth.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <!-- Root redirect -->
+    <servlet>
+        <servlet-name>RootRedirectServlet</servlet-name>
+        <servlet-class>servlet.RootRedirectServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RootRedirectServlet</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+    <!-- Вагоны -->
+    <servlet>
+        <servlet-name>ListWagonsServlet</servlet-name>
+        <servlet-class>servlet.wagon.ListWagonsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListWagonsServlet</servlet-name>
+        <url-pattern>/wagons</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddWagonServlet</servlet-name>
+        <servlet-class>servlet.wagon.AddWagonServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AddWagonServlet</servlet-name>
+        <url-pattern>/add-wagon</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EditWagonServlet</servlet-name>
+        <servlet-class>servlet.wagon.EditWagonServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditWagonServlet</servlet-name>
+        <url-pattern>/edit-wagon</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeleteWagonServlet</servlet-name>
+        <servlet-class>servlet.wagon.DeleteWagonServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DeleteWagonServlet</servlet-name>
+        <url-pattern>/delete-wagon</url-pattern>
+    </servlet-mapping>
+
+    <!-- Билеты -->
+    <servlet>
+        <servlet-name>ListTicketsServlet</servlet-name>
+        <servlet-class>servlet.ticket.ListTicketsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListTicketsServlet</servlet-name>
+        <url-pattern>/tickets</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddTicketServlet</servlet-name>
+        <servlet-class>servlet.ticket.AddTicketServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AddTicketServlet</servlet-name>
+        <url-pattern>/add-ticket</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EditTicketServlet</servlet-name>
+        <servlet-class>servlet.ticket.EditTicketServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditTicketServlet</servlet-name>
+        <url-pattern>/edit-ticket</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeleteTicketServlet</servlet-name>
+        <servlet-class>servlet.ticket.DeleteTicketServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DeleteTicketServlet</servlet-name>
+        <url-pattern>/delete-ticket</url-pattern>
+    </servlet-mapping>
+
+    <!-- Пользователи -->
+    <servlet>
+        <servlet-name>ListUsersServlet</servlet-name>
+        <servlet-class>servlet.user.ListUsersServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ListUsersServlet</servlet-name>
+        <url-pattern>/users</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AddUserServlet</servlet-name>
+        <servlet-class>servlet.user.AddUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AddUserServlet</servlet-name>
+        <url-pattern>/add-user</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EditUserServlet</servlet-name>
+        <servlet-class>servlet.user.EditUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditUserServlet</servlet-name>
+        <url-pattern>/edit-user</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DeleteUserServlet</servlet-name>
+        <servlet-class>servlet.user.DeleteUserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DeleteUserServlet</servlet-name>
+        <url-pattern>/delete-user</url-pattern>
+    </servlet-mapping>
+
+    <!-- Страница ошибки -->
+    <error-page>
+        <exception-type>jakarta.servlet.ServletException</exception-type>
+        <location>/WEB-INF/jsp/error.jsp</location>
+    </error-page>
+</web-app>
