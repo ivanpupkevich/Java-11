@@ -9,7 +9,6 @@ RUN apt-get update && \
 COPY railway_war.war /usr/local/tomcat/webapps/railway.war
 
 # Копируем server.xml (с настройкой UTF-8)
-COPY server.xml /usr/local/tomcat/conf/
 
 # Копируем init.sql
 COPY init.sql /docker-entrypoint-initdb.d/init.sql
