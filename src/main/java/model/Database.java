@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Database {
-    private static final String URL = "jdbc:mysql://localhost:3306/railway_db";
+    private static final String URL = "jdbc:mysql://trolley.proxy.rlwy.net:39259/railway_db?useSSL=false&allowPublicKeyRetrieval=true";
     private static final String USER = "root";
-    private static final String PASSWORD = "root";
+    private static final String PASSWORD = "aVfadCAanlVrFdYYzQnNFvtePtDMgToa";
 
     static {
         try {
