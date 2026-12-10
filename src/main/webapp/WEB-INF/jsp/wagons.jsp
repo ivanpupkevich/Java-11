@@ -1,9 +1,13 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib tagdir="/WEB-INF/tags" prefix="u"%>
+<%@taglib uri="jakarta.tags.fmt" prefix="fmt"%>
+<fmt:setLocale value="ru_BY"/>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>Список вагонов</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
@@ -44,8 +48,8 @@
     </c:if>
   </div>
 
-  <form action="delete-wagon" method="post">
-    <table>
+  <form action="delete-wagon" method="post" data-confirm="Удалить выбранные вагоны?">
+    <u:entity-table>
       <tr>
         <c:if test="${sessionScope.user.admin}"><th>&nbsp;</th></c:if>
         <th>№</th>
@@ -60,7 +64,7 @@
         <th>Действия</th>
       </tr>
       <c:forEach var="wagon" items="${wagons}">
-        <tr>
+        <c:choose><c:when test="${sessionScope.user.admin}"><tr data-edit-url="${pageContext.request.contextPath}/edit-wagon?id=${wagon.id}"></c:when><c:otherwise><tr></c:otherwise></c:choose>
           <c:if test="${sessionScope.user.admin}">
             <td><input type="checkbox" name="id" value="${wagon.id}"></td>
           </c:if>
@@ -71,23 +75,22 @@
           <td class="sold-seats">${wagon.soldSeats}</td>
           <td>${wagon.conductorName}</td>
           <td>${wagon.nonSmoking ? "Да" : "Нет"}</td>
-          <td>${wagon.priceWithSmoking} ₽</td>
-          <td>${wagon.totalRevenue} ₽</td>
+          <td><fmt:formatNumber value="${wagon.priceWithSmoking}" type="number" minFractionDigits="2" maxFractionDigits="2"/> бел. руб.</td>
+          <td><fmt:formatNumber value="${wagon.totalRevenue}" type="number" minFractionDigits="2" maxFractionDigits="2"/> бел. руб.</td>
           <td>
             <a href="${pageContext.request.contextPath}/tickets?wagon_id=${wagon.id}" class="button">Билеты</a>
-            <c:if test="${sessionScope.user.admin}">
-              <a href="${pageContext.request.contextPath}/edit-wagon?id=${wagon.id}" class="button button-warning">Изменить</a>
-            </c:if>
+            <a href="${pageContext.request.contextPath}/edit-wagon?id=${wagon.id}" class="button button-warning">Изменить</a>
           </td>
         </tr>
       </c:forEach>
-    </table>
+    </u:entity-table>
     <c:if test="${sessionScope.user.admin}">
       <div class="actions">
-        <button type="submit" class="button button-danger" onclick="return confirm('Удалить выбранные вагоны?')">Удалить выбранные</button>
+        <button type="submit" class="button button-danger" data-confirm="Удалить выбранные вагоны?">Удалить выбранные</button>
       </div>
     </c:if>
   </form>
 </div>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>

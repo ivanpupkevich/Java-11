@@ -27,7 +27,8 @@ public class AuthFilter implements Filter {
                 path.equals(contextPath + "/index.html") ||
                 path.equals(contextPath + "/login") ||
                 path.startsWith(contextPath + "/css/") ||
-                path.startsWith(contextPath + "/js/");
+                path.startsWith(contextPath + "/js/") ||
+                path.startsWith(contextPath + "/assets/");
 
         if (isPublicPage) {
             chain.doFilter(request, response);

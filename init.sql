@@ -1,4 +1,5 @@
 -- Создаем базу данных
+SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;
 DROP DATABASE IF EXISTS railway_db;
 CREATE DATABASE railway_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -85,16 +86,16 @@ INSERT INTO users (login, password, full_name, role) VALUES
 
 -- Вагоны
 INSERT INTO wagons (number, type, seats, free_seats, conductor_name, is_non_smoking, base_price) VALUES
-                                                                                                     (1, 'coupe', 40, 40, 'Петров А.А.', TRUE, 45000),
-                                                                                                     (2, 'coupe', 40, 36, 'Сидоров Б.Б.', FALSE, 45000),
-                                                                                                     (3, 'platskart', 60, 60, 'Иванов В.В.', TRUE, 30000),
-                                                                                                     (4, 'common', 90, 87, 'Козлов Г.Г.', TRUE, 20000);
+                                                                                                     (1, 'coupe', 40, 40, 'Петров А.А.', TRUE, 45.00),
+                                                                                                     (2, 'coupe', 40, 36, 'Сидоров Б.Б.', FALSE, 45.00),
+                                                                                                     (3, 'platskart', 60, 60, 'Иванов В.В.', TRUE, 30.00),
+                                                                                                     (4, 'common', 90, 87, 'Козлов Г.Г.', TRUE, 20.00);
 
 -- Билеты
 INSERT INTO tickets (wagon_id, seat_number, is_child, includes_luggage, final_price, passenger_name, purchased_by) VALUES
-                                                                                                                       (2, 5, FALSE, TRUE, 54000, 'Смирнов Д.Д.', 3),
-                                                                                                                       (2, 6, TRUE, FALSE, 22500, 'Смирнова Е.Д.', 3),
-                                                                                                                       (4, 10, FALSE, FALSE, 20000, 'Петров П.П.', 2);
+                                                                                                                       (2, 5, FALSE, TRUE, 54.00, 'Смирнов Д.Д.', 3),
+                                                                                                                       (2, 6, TRUE, FALSE, 22.50, 'Смирнова Е.Д.', 3),
+                                                                                                                       (4, 10, FALSE, FALSE, 20.00, 'Петров П.П.', 2);
 
 SELECT * FROM users;
 SELECT * FROM wagons;

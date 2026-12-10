@@ -1,9 +1,11 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib tagdir="/WEB-INF/tags" prefix="u"%>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>${empty wagon ? "Добавление вагона" : "Редактирование вагона"}</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
@@ -19,10 +21,10 @@
   </style>
 </head>
 <body>
-<div class="container">
+<u:entity-form>
   <h1>${empty wagon ? "Добавление вагона" : "Редактирование вагона"}</h1>
 
-  <form action="${empty wagon ? 'add-wagon' : 'edit-wagon'}" method="post">
+  <form action="${empty wagon ? 'add-wagon' : 'edit-wagon'}" method="post" data-validate>
     <c:if test="${not empty wagon}">
       <input type="hidden" name="id" value="${wagon.id}">
     </c:if>
@@ -50,6 +52,7 @@
       <a href="${pageContext.request.contextPath}/wagons" class="back-btn">Назад</a>
     </div>
   </form>
-</div>
+</u:entity-form>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>

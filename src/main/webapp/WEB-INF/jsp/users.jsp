@@ -1,9 +1,11 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib tagdir="/WEB-INF/tags" prefix="u"%>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>Управление пользователями</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
@@ -36,8 +38,8 @@
     <a href="${pageContext.request.contextPath}/add-user" class="button button-success">Добавить пользователя</a>
   </div>
 
-  <form action="delete-user" method="post">
-    <table>
+  <form action="delete-user" method="post" data-confirm="Удалить выбранных пользователей?">
+    <u:entity-table>
       <tr>
         <th>&nbsp;</th>
         <th>ID</th>
@@ -48,7 +50,7 @@
         <th>Действия</th>
       </tr>
       <c:forEach var="user" items="${users}">
-        <tr>
+        <c:choose><c:when test="${sessionScope.user.admin}"><tr data-edit-url="${pageContext.request.contextPath}/edit-user?id=${user.id}"></c:when><c:otherwise><tr></c:otherwise></c:choose>
           <td><input type="checkbox" name="id" value="${user.id}" ${user.id == sessionScope.user.id ? 'disabled' : ''}></td>
           <td>${user.id}</td>
           <td>${user.login}</td>
@@ -60,9 +62,10 @@
           </td>
         </tr>
       </c:forEach>
-    </table>
-    <button type="submit" class="button button-danger" onclick="return confirm('Удалить выбранных пользователей?')">Удалить выбранные</button>
+    </u:entity-table>
+    <button type="submit" class="button button-danger" data-confirm="Удалить выбранных пользователей?">Удалить выбранные</button>
   </form>
 </div>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>

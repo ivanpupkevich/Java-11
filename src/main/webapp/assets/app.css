@@ -1,0 +1,3 @@
+.clickable-row { cursor: pointer; }
+.clickable-row:hover { background-color: #eef1ff !important; }
+.clickable-row:focus-visible { outline: 2px solid #667eea; outline-offset: -2px; }

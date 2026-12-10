@@ -1,8 +1,10 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@taglib uri="jakarta.tags.core" prefix="c"%>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>Авторизация</title>
   <style>
     body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
@@ -18,7 +20,7 @@
 <body>
 <div class="login-container">
   <h1>Вход в систему</h1>
-  <form action="login" method="post">
+  <form action="login" method="post" data-validate>
     <input type="text" name="login" placeholder="Логин" required>
     <input type="password" name="password" placeholder="Пароль" required>
     <button type="submit">Войти</button>
@@ -33,5 +35,6 @@
     <p>user / 123 - Пользователь</p>
   </div>
 </div>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>

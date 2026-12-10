@@ -41,15 +41,15 @@ public class EditWagonServlet extends HttpServlet {
         switch (wagon.getType()) {
             case "coupe":
                 wagon.setSeats(40);
-                wagon.setBasePrice(45000);
+                wagon.setBasePrice(45.00);
                 break;
             case "platskart":
                 wagon.setSeats(60);
-                wagon.setBasePrice(30000);
+                wagon.setBasePrice(30.00);
                 break;
             case "common":
                 wagon.setSeats(90);
-                wagon.setBasePrice(20000);
+                wagon.setBasePrice(20.00);
                 break;
         }
 

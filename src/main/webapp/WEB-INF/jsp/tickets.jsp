@@ -1,9 +1,13 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib tagdir="/WEB-INF/tags" prefix="u"%>
+<%@taglib uri="jakarta.tags.fmt" prefix="fmt"%>
+<fmt:setLocale value="ru_BY"/>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>Список билетов</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
@@ -42,9 +46,9 @@
     <a href="${pageContext.request.contextPath}/add-ticket?wagon_id=${wagon.id}" class="button button-success">Добавить билет</a>
   </c:if>
 
-  <form action="delete-ticket" method="post">
+  <form action="delete-ticket" method="post" data-confirm="Удалить выбранные билеты?">
     <input type="hidden" name="wagon_id" value="${wagon.id}">
-    <table>
+    <u:entity-table>
       <tr>
         <c:if test="${sessionScope.user.cashier}"><th>&nbsp;</th></c:if>
         <th>ID</th>
@@ -58,7 +62,7 @@
         <th>Действия</th>
       </tr>
       <c:forEach var="ticket" items="${tickets}">
-        <tr>
+        <c:choose><c:when test="${sessionScope.user.cashier}"><tr data-edit-url="${pageContext.request.contextPath}/edit-ticket?id=${ticket.id}"></c:when><c:otherwise><tr></c:otherwise></c:choose>
           <c:if test="${sessionScope.user.cashier}">
             <td><input type="checkbox" name="id" value="${ticket.id}"></td>
           </c:if>
@@ -67,7 +71,7 @@
           <td>${ticket.seatNumber}</td>
           <td class="${ticket.child ? 'child' : (ticket.includesLuggage ? 'luggage' : '')}">${ticket.typeDisplay}</td>
           <td>${ticket.passengerName}</td>
-          <td>${ticket.finalPrice} ₽</td>
+          <td><fmt:formatNumber value="${ticket.finalPrice}" type="number" minFractionDigits="2" maxFractionDigits="2"/> бел. руб.</td>
           <td>${ticket.purchasedAt}</td>
           <td>${ticket.purchasedByName}</td>
           <td>
@@ -77,11 +81,12 @@
           </td>
         </tr>
       </c:forEach>
-    </table>
+    </u:entity-table>
     <c:if test="${sessionScope.user.cashier}">
-      <button type="submit" class="button button-danger" onclick="return confirm('Удалить выбранные билеты?')">Удалить выбранные</button>
+      <button type="submit" class="button button-danger" data-confirm="Удалить выбранные билеты?">Удалить выбранные</button>
     </c:if>
   </form>
 </div>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>

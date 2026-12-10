@@ -1,9 +1,13 @@
 <%@page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+<%@taglib tagdir="/WEB-INF/tags" prefix="u"%>
+<%@taglib uri="jakarta.tags.fmt" prefix="fmt"%>
+<fmt:setLocale value="ru_BY"/>
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css">
   <title>${empty ticket ? "Покупка билета" : "Редактирование билета"}</title>
   <style>
     body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
@@ -21,12 +25,12 @@
   </style>
 </head>
 <body>
-<div class="container">
+<u:entity-form>
   <h1>${empty ticket ? "Покупка билета" : "Редактирование билета"}</h1>
 
   <div class="info">
     <strong>Вагон №${wagon.number} (${wagon.typeDisplay})</strong><br>
-    Базовая цена: ${wagon.priceWithSmoking} ₽<br>
+    Базовая цена: <fmt:formatNumber value="${wagon.priceWithSmoking}" type="number" minFractionDigits="2" maxFractionDigits="2"/> бел. руб.<br>
     Детский билет: -50%<br>
     Багаж (для взрослого): +20%
   </div>
@@ -35,7 +39,7 @@
     <div class="error">${error}</div>
   </c:if>
 
-  <form action="${empty ticket ? 'add-ticket' : 'edit-ticket'}" method="post">
+  <form action="${empty ticket ? 'add-ticket' : 'edit-ticket'}" method="post" data-validate>
     <input type="hidden" name="wagon_id" value="${wagon.id}">
     <c:if test="${not empty ticket}">
       <input type="hidden" name="id" value="${ticket.id}">
@@ -62,6 +66,7 @@
       <a href="${pageContext.request.contextPath}/tickets?wagon_id=${wagon.id}" class="back-btn">Назад</a>
     </div>
   </form>
-</div>
+</u:entity-form>
+<script src="${pageContext.request.contextPath}/js/main.js?v=3" defer></script>
 </body>
 </html>
